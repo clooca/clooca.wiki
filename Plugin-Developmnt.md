@@ -32,6 +32,8 @@ idがmainのDomが初めから設定されています。
 
 ```document.getElementById('main')```
 
+エントリポイントの例
+
 ```
 var React = require('react');
 var ReactDOM = require('react-dom');
@@ -49,11 +51,19 @@ ReactDOM.render(mainEl, document.getElementById('main'));
 
 ```
 var modelInterface = clooca.getModelInterface();
-modelInterface.on('update', function(e) {
-　　var model = e.model.get('contents').first();
- var resourceSet = e.model.get('resourceSet');
+var model = modelInterface.getRawModel();
+var resourceSet = modelInterface.getResourceSet();
+model.on('change', function(f) {
+  //change event
 });
 ```
+
+オブジェクトの取得。
+
+```
+var elasses = resourceSet.elements('EClass')
+```
+
 
 モデルの変更イベントについて。
 
