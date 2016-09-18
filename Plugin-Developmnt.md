@@ -30,7 +30,6 @@ module.exports = new MyPlugin();
 
 idがmainのDomが初めから設定されています。
 
-```document.getElementById('main')```
 
 エントリポイントの例
 
